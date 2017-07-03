@@ -9,7 +9,9 @@
 
 ![image](https://qianyi301.xicp.net/AlphaRTC/licensesrv/uploads/c9d4ec0696c678a42a206650f9696242/%E6%9C%8D%E5%8A%A1%E7%AB%AF%E6%8E%88%E6%9D%83%E6%A1%86%E5%9B%BE2.PNG)
 
+
 服务端采用代理服务器鉴权的方式，便于转码服务扩容。基本框架如图所示。
+
 KSC265服务端转码时中有两种消息通信，一是运行KSC265编解码器的转码服务主机与授权代理服务器进行授权通讯，这是内网通讯，使用http；二是授权代理服务器与金山云白名单授权服务端进行白名单的鉴权通讯，使用https。
 
 ## 授权代理服务
@@ -31,12 +33,19 @@ KSC265服务端转码时中有两种消息通信，一是运行KSC265编解码�
 文件清单
 .
 ├── agentsrv
+
 ├── client
+
 ├── conf
+
 │   ├── app.conf
+
 │   ├── server.crt
+
 │   └── server.key
+
 ├── readme.txt
+
 └── srvcontrol.sh
 
 授权代理服务器agentsrv部署
