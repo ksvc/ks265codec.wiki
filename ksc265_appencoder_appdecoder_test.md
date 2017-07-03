@@ -38,14 +38,22 @@
 | -fpp        |      | 0, 1                                     | 是否使能帧级并行, 默认值1                           |
 | -frms       |      | int                                      | 测试帧数, 设为-1或大数则跑完所有帧, 默认值-1               |
 | -o          |      | string                                   | 输出重建YUV文件名, 不设置该选项则不输出. 输出YUV可用于查看主观质量和采用第三方psnr工具验证编码器自身计算psnr的正确性 |
+
 是否必配栏目带*号的为特定条件下必配.
+
 -preset和-tune会将所有编码工具和参数按照应用场景和速度档次配成默认值. 如果额外设置编码工具, 则覆盖-preset和-tune生成的默热值, 以额外设置的为准.
+
 如果输入yuv文件名类似于Johnny_1280x720_60.yuv, 测试程序可以自动解析分辨率和帧率.   模式为(width)x(height)_(fps). 输入文件名不满足该模式的条件下, 分辨率和帧率必配.
+
 示例：./appencoder -i /home/yuv/720P/Johnny_1280x720_60.yuv -preset superfast -latency offline -rc 2 -bitrate 300 -psnr 2
+
 测试程序还可通过配置文件, 或配置文件+命令行组合的方式进行配置, 如
+
 ./appencoder –c test.cfg –psnr 1 –psnr 2
 后面的配置将会覆盖前面命令行以及文件中写入的配置. 比如上例psnr最终等于2.
+
 此外,
+
 ./appencoder –help查看帮助
 ./appencoder –v查看版本号
 
@@ -59,6 +67,9 @@
 | -b       |  √   | string | 输入H.265码流文件名            |
 | -o       |      | string | 输出重建YUV文件名, 不设置该选项则不输出. |
 | -threads |      | int    | 线程数, 设为0则等于CPU核数, 默认值0  |
+
 使用示例：
+
 ./appdecoder –b aaa.265
+
 ./appdecoder –b aaa.265 –o out.yuv –threads 4
